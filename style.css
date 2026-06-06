@@ -1,0 +1,295 @@
+/* Root variables — reusable colors, shadows, and effects used across the site */
+:root {
+  --gradient: linear-gradient(90deg, #00d4ff, #7c3aed);     /* Cyan to purple gradient */
+  --accent: #00d4ff;                                         /* Primary accent color (cyan) */
+  --accent-rgb: 0, 212, 255;                                 /* RGB components of accent for rgba() transparency variants */
+  --purple: #7c3aed;                                         /* Secondary accent color (purple) */
+  --purple-rgb: 124, 58, 237;                                /* RGB components of purple for rgba() transparency variants */
+  --glass-bg: rgba(255, 255, 255, 0.05);                     /* Glassmorphism card background */
+  --glass-border: rgba(255, 255, 255, 0.1);                  /* Glassmorphism card border */
+  --shadow-glow: 0 0 30px rgba(var(--accent-rgb), 0.2),      /* Outer glow — cyan */
+                0 0 60px rgba(var(--purple-rgb), 0.15);       /* Outer glow — purple (dual glow) */
+  --shadow-soft: 0 0 20px rgba(var(--accent-rgb), 0.3);      /* Soft shadow for buttons & icons */
+  --transition-fast: all 0.3s ease;                          /* Standard transition speed */
+}
+
+/* Global reset — zero out default margin/padding, consistent box sizing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Enable native smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Base body — dark gradient background, Poppins font, prevent horizontal overflow */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #050816, #0f172a); /* Dark navy-blue gradient */
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Particles canvas — fixed fullscreen, behind all content, non-interactive */
+#particles {
+  position: fixed;
+  inset: 0;                       /* Shorthand for top/right/bottom/left: 0 */
+  z-index: 0;                     /* Behind everything */
+  pointer-events: none;           /* Allow clicks to pass through */
+}
+
+/* Content wrapper — layered above particles */
+.content {
+  position: relative;
+  z-index: 1;                     /* Above #particles */
+}
+
+/* Glassmorphism — semi-transparent background with frosted blur */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);         /* Frosted glass effect */
+  -webkit-backdrop-filter: blur(15px); /* Safari/webkit support */
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+}
+
+/* Gradient text — fills text with cyan-purple gradient, transparent inside */
+.gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;       /* Clip gradient to text shape (webkit) */
+  background-clip: text;               /* Standard property */
+  -webkit-text-fill-color: transparent; /* Hide original text color (webkit) */
+}
+
+/* Fade-up — hidden state, ready for scroll reveal animation */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);         /* Start 30px below final position */
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Fade-up visible — triggered by IntersectionObserver in JS */
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);            /* Slide up to original position */
+}
+
+/* Glow card — smooth transition for hover effects */
+.glow-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Ease-out with slight overshoot */
+}
+
+/* Glow card hover — lift, scale, glow border, and brighten background */
+.glow-card:hover {
+  transform: translateY(-10px) scale(1.02);       /* Float up 10px + slight scale */
+  box-shadow: var(--shadow-glow);
+  border-color: rgba(var(--accent-rgb), 0.4);
+  background: rgba(255, 255, 255, 0.08);          /* Brighter on hover */
+}
+
+/* Mobile menu — collapsed by default (height 0, hidden) */
+#mobileMenu {
+  max-height: 0;                          /* Animate height via max-height */
+  opacity: 0;
+  overflow: hidden;                       /* Hide overflowing content during collapse */
+  transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+/* Mobile menu open — expand to show links */
+#mobileMenu.open {
+  max-height: 300px;                      /* Enough space for all links */
+  opacity: 1;
+}
+
+/* Mobile link — relative positioning needed for ::after underline */
+.mobile-link {
+  position: relative;
+}
+
+/* Hamburger icon — three absolute-positioned lines forming the menu icon */
+.hamburger-line {
+  display: block;
+  position: absolute;
+  left: 50%;                              /* Center horizontally */
+  transform: translateX(-50%);            /* Perfect centering offset */
+  width: 22px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+  transition: var(--transition-fast);
+}
+
+.hamburger-line.top {
+  top: 32%;                               /* Top line position */
+}
+
+.hamburger-line.middle {
+  top: 50%;                               /* Center line — also centered vertically */
+  transform: translateX(-50%) translateY(-50%);
+}
+
+.hamburger-line.bottom {
+  bottom: 32%;                            /* Bottom line position */
+}
+
+/* Nav link underline (::after) — gradient line that expands from center on hover */
+.nav-link::after,
+.mobile-link::after {
+  content: '';                            /* Empty pseudo-element for visual line */
+  position: absolute;
+  left: 50%;                              /* Start from center */
+  transform: translateX(-50%);            /* Center the line */
+  bottom: -2px;                           /* Slightly below text */
+  width: 0;                               /* Hidden by default */
+  height: 2px;
+  background: var(--gradient);
+  transition: width 0.3s ease;            /* Animate width from 0 to 100% */
+}
+
+.mobile-link::after {
+  bottom: 4px;                            /* Different offset for mobile links */
+}
+
+.nav-link:hover::after,
+.mobile-link:hover::after {
+  width: 100%;                            /* Expand to full width on hover */
+}
+
+/* Custom scrollbar — thin gradient track for Webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;                    /* Dark track matching body bg */
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent), var(--purple));
+  border-radius: 999px;                   /* Fully rounded thumb */
+}
+
+/* Terminal section — monospace font for CLI simulation */
+.terminal-text {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Terminal prompt — green dollar sign */
+.terminal-prompt {
+  color: #00ff88;                         /* Classic terminal green */
+}
+
+/* Section title divider — small gradient underline under each section heading */
+.section-divider {
+  width: 60px;
+  height: 3px;
+  background: var(--gradient);
+  border-radius: 999px;
+  margin: 0 auto 1rem;                    /* Centered with bottom spacing */
+}
+
+/* Interest badge — pill-shaped tag with cyan outline */
+.interest-badge {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  border-radius: 999px;                   /* Fully rounded pill shape */
+  font-size: 0.85rem;
+  color: #94a3b8;                         /* Muted slate gray */
+  transition: var(--transition-fast);
+}
+
+/* Interest badge hover — brighten border + text, slight lift */
+.interest-badge:hover {
+  background: rgba(var(--accent-rgb), 0.2);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Gradient button — cyan-purple gradient background */
+.btn-gradient {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  color: white;
+  background: var(--gradient);
+  transition: var(--transition-fast);
+  text-decoration: none;                  /* Remove default underline on <a> */
+}
+
+.btn-gradient:hover {
+  transform: scale(1.05);                 /* Slight grow on hover */
+  box-shadow: var(--shadow-soft);
+}
+
+/* Back to top button — transition only (visibility handled by JS) */
+#backToTop {
+  transition: var(--transition-fast);
+}
+
+/* Section separator — thin gradient line between sections */
+.section-separator {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.2), rgba(var(--purple-rgb), 0.2), transparent);
+  width: 80%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Hero entrance — fades in + slides up on page load */
+.hero-fade {
+  animation: heroIn 1s ease-out forwards; /* 'forwards' keeps end state */
+}
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile (small screens) — reduce section vertical padding */
+@media (max-width: 640px) {
+  section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}
+
+/* Tablet and below — shrink interest badge */
+@media (max-width: 768px) {
+  .interest-badge {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.75rem;
+  }
+}
+
+/* Landscape mobile — tighter spacing for limited vertical space */
+@media (max-height: 500px) {
+  #home h1 {
+    font-size: 2.5rem;                   /* Smaller hero title */
+  }
+  #home {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+  #mobileMenu.open {
+    max-height: 200px;                   /* Shorter mobile menu */
+  }
+}
+
+/* Touch devices — replace hover with active/click feedback */
+@media (hover: none) {
+  .glow-card:active {
+    transform: translateY(-5px) scale(1.01);  /* Smaller lift on tap */
+  }
+  .btn-gradient:active {
+    transform: scale(1.02);                   /* Smaller grow on tap */
+  }
+  .interest-badge:active {
+    transform: translateY(-1px);              /* Small lift on tap */
+  }
+}

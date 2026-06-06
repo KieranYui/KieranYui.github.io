@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character encoding — supports all Unicode characters -->
+  <meta charset="UTF-8" />
+  <!-- Responsive viewport — scale properly on mobile devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Page title — shown in browser tab & search results -->
+  <title>Fairuz Rohman - Cybersecurity Portfolio</title>
+  <!-- Meta description — used by search engines in snippets -->
+  <meta name="description" content="Cybersecurity portfolio of Fairuz Rohman — Ethical Hacking, CTF, Docker, Infrastructure, and Self-Hosting." />
+  <!-- Favicon — shield SVG icon embedded as data URI (no external file needed) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2300d4ff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z%22/></svg>">
+
+  <!-- Tailwind CSS CDN — utility-first CSS framework (loaded via Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind config — custom colors, fonts, and theme extensions -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            accent: { DEFAULT: '#00d4ff', purple: '#7c3aed' }, /* Cyan + purple palette */
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],       /* Body font stack */
+            mono: ['JetBrains Mono', 'monospace'],  /* Terminal font stack */
+          },
+        },
+      },
+    };
+  </script>
+  <!-- Google Fonts — Poppins (headings/body) + JetBrains Mono (terminal) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Custom stylesheet — glassmorphism, animations, scrollbar, etc. -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<!-- Body — white text default, dark background from CSS -->
+<body class="text-white">
+
+  <!-- Particles canvas — animated dots + connection lines (rendered by main.js) -->
+  <canvas id="particles"></canvas>
+
+  <!-- Content wrapper — positioned above particles layer -->
+  <main class="content">
+
+    <!-- Navbar — fixed at top, full width, glass background, highest z-index -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass">
+      <!-- Inner container — max width, horizontal flex, space between logo & links -->
+      <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <!-- Logo — links to hero section, uses gradient text styling -->
+        <a href="#home" class="text-xl font-bold gradient-text">Fairuz</a>
+        <!-- Desktop nav links — hidden on mobile (md:flex) -->
+        <ul class="hidden md:flex gap-6 text-sm font-medium">
+          <li><a href="#about" class="nav-link relative text-gray-400 hover:text-white transition">About</a></li>
+          <li><a href="#interests" class="nav-link relative text-gray-400 hover:text-white transition">Interests</a></li>
+          <li><a href="#achievements" class="nav-link relative text-gray-400 hover:text-white transition">Achievements</a></li>
+          <li><a href="#projects" class="nav-link relative text-gray-400 hover:text-white transition">Projects</a></li>
+          <li><a href="#terminal" class="nav-link relative text-gray-400 hover:text-white transition">Terminal</a></li>
+        </ul>
+        <!-- Hamburger button — visible only on mobile (md:hidden), toggles mobile menu -->
+        <button id="hamburger" aria-label="Toggle menu" class="md:hidden text-white p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent relative w-10 h-10">
+          <!-- Three horizontal lines forming the hamburger icon -->
+          <span class="hamburger-line top"></span>
+          <span class="hamburger-line middle"></span>
+          <span class="hamburger-line bottom"></span>
+        </button>
+      </div>
+      <!-- Mobile menu dropdown — hidden by default, toggled via JS .open class -->
+      <div id="mobileMenu" class="md:hidden overflow-hidden transition-all duration-300 ease-in-out">
+        <ul class="flex flex-col px-6 pb-4 space-y-2 text-sm font-medium">
+          <li><a href="#about" class="mobile-link block text-gray-400 hover:text-white transition py-2">About</a></li>
+          <li><a href="#interests" class="mobile-link block text-gray-400 hover:text-white transition py-2">Interests</a></li>
+          <li><a href="#achievements" class="mobile-link block text-gray-400 hover:text-white transition py-2">Achievements</a></li>
+          <li><a href="#projects" class="mobile-link block text-gray-400 hover:text-white transition py-2">Projects</a></li>
+          <li><a href="#terminal" class="mobile-link block text-gray-400 hover:text-white transition py-2">Terminal</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero — full viewport height, centered text, typewriter effect -->
+    <section id="home" class="min-h-screen flex items-center justify-center text-center px-6">
+      <!-- Hero content — fade-in entrance animation -->
+      <div class="fade-up hero-fade">
+        <h1 class="text-5xl md:text-7xl font-bold mb-4 leading-tight">
+          Hi, I'm<br/>
+          <span class="gradient-text">Fairuz Rohman</span>
+        </h1>
+        <!-- Typewriter line — text cycles through roles (driven by main.js) -->
+        <p class="text-gray-400 text-lg md:text-xl font-light mb-6">
+          <span id="typewriter"></span><span class="animate-pulse">|</span>
+        </p>
+        <!-- CTA button — scrolls to About section -->
+        <a href="#about" class="btn-gradient">Explore</a>
+      </div>
+    </section>
+
+    <!-- Section separator — gradient line between hero and about -->
+    <div class="section-separator"></div>
+
+    <!-- About — introduction, bio, and currently learning badges -->
+    <section id="about" class="py-24 px-6">
+      <div class="max-w-4xl mx-auto fade-up">
+        <h2 class="text-3xl font-bold text-center mb-2">About Me</h2>
+        <!-- Small gradient underline under section title -->
+        <div class="section-divider"></div>
+        <p class="text-gray-400 text-center max-w-2xl mx-auto mb-8">
+          Cybersecurity enthusiast from Indonesia, focused on building strong foundations in infrastructure,
+          security engineering, automation, and offensive security.
+        </p>
+        <!-- Glass card containing learning badges -->
+        <div class="glass p-8 glow-card">
+          <h3 class="text-lg font-semibold mb-4 gradient-text text-center">Currently Exploring & Actively Learning</h3>
+          <!-- 8 badges in 2-column grid (1 col on mobile) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <span class="interest-badge text-center">Cyber Security & Ethical Hacking</span>
+            <span class="interest-badge text-center">Capture The Flag (CTF)</span>
+            <span class="interest-badge text-center">Networking & Infrastructure</span>
+            <span class="interest-badge text-center">Cloud & Virtualization</span>
+            <span class="interest-badge text-center">Docker & Containerization</span>
+            <span class="interest-badge text-center">Self-Hosting & Homelab</span>
+            <span class="interest-badge text-center">AI Automation Systems</span>
+            <span class="interest-badge text-center">Minecraft Server Infrastructure</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-separator"></div>
+
+    <!-- Interests — personal hobbies (3 cards in grid) -->
+    <section id="interests" class="py-24 px-6">
+      <div class="max-w-4xl mx-auto fade-up">
+        <h2 class="text-3xl font-bold text-center mb-2">Interests</h2>
+        <div class="section-divider"></div>
+        <p class="text-gray-400 text-center max-w-2xl mx-auto mb-8">
+          When I'm not securing systems, I'm doing this.
+        </p>
+        <!-- Grid: 1 col mobile, 2 col tablet, 3 col desktop -->
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <!-- Anime card -->
+          <div class="glass p-6 glow-card fade-up text-center">
+            <!-- Film icon SVG (inline, no external icon library) -->
+            <svg class="w-10 h-10 text-accent mx-auto block" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/><line x1="17" y1="17" x2="22" y2="17"/></svg>
+            <h3 class="text-lg font-semibold mt-3 mb-2 gradient-text">Anime & Manga</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Watching anime and reading manga are my go-to everyday entertainment.
+              From deep stories to epic visuals.
+            </p>
+          </div>
+          <!-- Music card -->
+          <div class="glass p-6 glow-card fade-up text-center">
+            <!-- Music note icon SVG -->
+            <svg class="w-10 h-10 text-accent mx-auto block" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <h3 class="text-lg font-semibold mt-3 mb-2 gradient-text">Music</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Listening to <span class="text-accent">Orchestra</span> — classical and
+              epic tracks that inspire every coding session.
+            </p>
+          </div>
+          <!-- Minecraft card -->
+          <div class="glass p-6 glow-card fade-up text-center">
+            <!-- Package/box icon SVG (representing Minecraft blocks) -->
+            <svg class="w-10 h-10 text-accent mx-auto block" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            <h3 class="text-lg font-semibold mt-3 mb-2 gradient-text">Minecraft</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+Building and managing Minecraft servers — from infrastructure
+to automation, challenging and fun. I also create Minecraft mods
+and game modifications.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-separator"></div>
+
+    <!-- Achievements — competition awards in flex wrap layout -->
+    <section id="achievements" class="py-24 px-6">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-2 fade-up">Achievements</h2>
+        <div class="section-divider fade-up"></div>
+        <p class="text-gray-400 text-center max-w-2xl mx-auto mb-8 fade-up">
+          Recognition and milestones in cybersecurity and technology.
+        </p>
+        <!-- Cards wrapped in flex (wrap to next row on small screens) -->
+        <div class="flex flex-wrap justify-center gap-6 mt-10">
+          <!-- 1st Place card -->
+          <div class="glass p-6 glow-card fade-up text-center w-full sm:w-56">
+            <svg class="w-10 h-10 text-accent mx-auto block" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></svg>
+            <h3 class="font-semibold mt-3">1st Place</h3>
+            <p class="text-gray-400 text-sm">Student Skills Competition<br/>Provincial Level</p>
+          </div>
+          <!-- National Participant card -->
+          <div class="glass p-6 glow-card fade-up text-center w-full sm:w-56">
+            <svg class="w-10 h-10 text-accent mx-auto block" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+            <h3 class="font-semibold mt-3">National Participant</h3>
+            <p class="text-gray-400 text-sm">Student Skills Competition<br/>National Stage</p>
+          </div>
+          <!-- Medallion For Excellence card -->
+          <div class="glass p-6 glow-card fade-up text-center w-full sm:w-56">
+            <svg class="w-10 h-10 text-accent mx-auto block" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></svg>
+            <h3 class="font-semibold mt-3">Medallion For Excellence</h3>
+            <p class="text-gray-400 text-sm">Cyber Security<br/>National Level</p>
+          </div>
+          <!-- National Finalist card -->
+          <div class="glass p-6 glow-card fade-up text-center w-full sm:w-56">
+            <svg class="w-10 h-10 text-accent mx-auto block" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <h3 class="font-semibold mt-3">National Finalist</h3>
+            <p class="text-gray-400 text-sm">Student Skills Competition<br/>National Stage</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-separator"></div>
+
+    <!-- Projects — 3 current projects in a grid -->
+    <section id="projects" class="py-24 px-6">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-2 fade-up">Current Projects</h2>
+        <div class="section-divider fade-up"></div>
+        <!-- Grid: 1 col mobile, 3 col desktop -->
+        <div class="grid md:grid-cols-3 gap-6 mt-10">
+          <!-- AI Assistant project card (left-aligned icon) -->
+          <div class="glass p-6 glow-card fade-up">
+            <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="12" rx="2"/><circle cx="9" cy="15" r="1.5"/><circle cx="15" cy="15" r="1.5"/><path d="M12 3v7"/><path d="M9 3h6"/></svg>
+            <h3 class="text-lg font-semibold mt-3 mb-2">Personal AI Assistant</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Building a local AI ecosystem with Local LLM, Voice Interface,
+              Automation System, and Self-hosted Infrastructure.
+            </p>
+          </div>
+          <!-- Cybersecurity Homelab card -->
+          <div class="glass p-6 glow-card fade-up">
+            <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <h3 class="text-lg font-semibold mt-3 mb-2">Cybersecurity Homelab</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Learning and experimenting with Container Security, Network Security,
+              Infrastructure Monitoring, and Vulnerability Assessment.
+            </p>
+          </div>
+          <!-- Minecraft Infrastructure card -->
+          <div class="glass p-6 glow-card fade-up">
+            <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg>
+            <h3 class="text-lg font-semibold mt-3 mb-2">Minecraft Infrastructure</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Building scalable and manageable Minecraft server deployments
+              with modern infrastructure practices.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-separator"></div>
+
+    <!-- Terminal — simulated CLI with personal info commands -->
+    <section id="terminal" class="py-24 px-6">
+      <div class="max-w-2xl mx-auto fade-up">
+        <h2 class="text-3xl font-bold text-center mb-2">Terminal</h2>
+        <div class="section-divider"></div>
+        <!-- Terminal glass card with monospace font -->
+        <div class="glass terminal-text p-8 mt-10 text-sm leading-relaxed glow-card">
+          <!-- whoami command -->
+          <div><span class="terminal-prompt">$</span> <span class="text-gray-300">whoami</span></div>
+          <div class="text-gray-400 ml-4 mb-4">Fairuz Rohman</div>
+          <!-- nickname command -->
+          <div><span class="terminal-prompt">$</span> <span class="text-gray-300">nickname</span></div>
+          <div class="text-gray-400 ml-4 mb-4">Kieran Yui</div>
+          <!-- motto command -->
+          <div><span class="terminal-prompt">$</span> <span class="text-gray-300">motto</span></div>
+          <div class="text-gray-400 ml-4 italic mb-4">
+            "Continuous Learning, Continuous Improvement."
+          </div>
+          <!-- uptime command -->
+          <div><span class="terminal-prompt">$</span> <span class="text-gray-300">uptime</span></div>
+          <div class="text-gray-400 ml-4">
+            up ∞ days — always learning, always building.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer — motto -->
+    <footer class="text-center py-10 text-gray-500 text-sm border-t border-white/5">
+
+      <!-- Footer motto (italic) -->
+      <p class="italic mb-2">"Continuous Learning, Continuous Improvement."</p>
+    </footer>
+
+    <!-- Back to top button — fixed bottom-right, hidden by default, shown on scroll via JS -->
+    <button id="backToTop"
+      class="fixed bottom-8 right-8 w-12 h-12 rounded-full glass text-accent
+             flex items-center justify-center opacity-0 pointer-events-none
+             hover:shadow-lg hover:shadow-accent/20 transition-all duration-300 z-50">
+      <!-- Chevron up icon -->
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>
+      </svg>
+    </button>
+
+  </main>
+
+  <!-- Main JavaScript — typewriter, particles, scroll reveal, nav active, etc. -->
+  <script src="main.js"></script>
+</body>
+</html>
